@@ -1,34 +1,41 @@
-# ARDUINO-CANTERINO
-<p align = "center">
- <b>Scopo Progetto:</b> Convertire le note di due canzoni, famose, in frequenze per farle suonare su commando da arduino il tutto facendo andare a tempo di musica i diversi Led.  
-</p>
+# Singing Arduino
 
----
+An Arduino that plays two songs on a buzzer while the LEDs follow the music. Each of the two buttons starts one song: *'O surdato 'nnammurato* and *Tequila*.
 
-                           
-	      *****************************************
-             Frequenze per le note rilevate
-	      *****************************************
-     Freq.Note             Durata Ritmica 
-    DO  --> 262   (Diferisce a seconda del tipo di nota) 
-    RE  --> 294                    |
-    MI  --> 330          	       | 	 
-    FA  --> 349                    V 
-    SOL --> 392                  1200    
-    LA  --> 440		      800
-    SI  --> 494		      600
-    DO  --> 524		      400
-    RE  --> 588		      300
-    RE# --> 311		      200
-    SOL#--> 415                   150
-                                  100
-                                  
-    _N.B___________________________________________________________________________________                             
-      - Ogni nota la strutturo mettendo il comando 'tone(buzzer,freq,durata);'
-      - Le pause le metto unite al deley che divide ogni nota aumentando tale lavoro
-        di 200 'delay(N+200)'
-      - I due tasti avviano le due diverse canzoni  
+A high school project, from the fourth year.
 
----
-<H2> ''CIRCUITO'' :
-<img src="https://github.com/Perro2110/ARDUINO-CANTERINO/blob/main/Arduino%20Canterino%20.png"> 
+![Circuit with an Arduino, a buzzer, LEDs and two buttons](Arduino%20Canterino%20.png)
+
+## How it works
+
+Every note is a call to `tone(buzzer, frequency, duration)`, followed by a `delay` that covers the note and the pause after it.
+
+| Note | Frequency (Hz) |
+|---|---|
+| C | 262 |
+| D | 294 |
+| D# | 311 |
+| E | 330 |
+| F | 349 |
+| G | 392 |
+| G# | 415 |
+| A | 440 |
+| B | 494 |
+| C (high) | 524 |
+| D (high) | 588 |
+
+Note lengths go from 100 to 1200 ms.
+
+## Wiring
+
+| Pin | Part |
+|---|---|
+| 10 | piezo buzzer |
+| 9 | LED, first voice |
+| 11 | LED, second voices |
+| A0 | button, *'O surdato 'nnammurato* |
+| A1 | button, *Tequila* |
+
+## Run
+
+Open [`Codice Arduino Canterino.ino`](Codice%20Arduino%20Canterino.ino) in the Arduino IDE and upload it to the board.
